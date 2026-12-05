@@ -1,7 +1,7 @@
 # PROJECT — دعوة عقد القران
 
 **Last updated:** 2026-12-05  
-**Status:** ✅ Build complete and tested — waiting only for the real event details.  
+**Status:** ✅ Build complete and tested — four template variants added; waiting only for the real event details.  
 **Type:** Personal Arabic (RTL) invitation website for **عقد القران** — not a party, not a wedding reception, and not a fateha celebration.
 
 ---
@@ -46,15 +46,26 @@ E:\New folder\wedding-invitation\
 │   ├── fonts\            ✅ Amiri, Aref Ruqaa, Tajawal (Arabic subsets)
 │   ├── og-image.jpg      ✅ 1200×630 link preview
 │   └── README.txt        ✅ optional music / images notes
+├── templates\            ✅ four alternate designs
+│   ├── index.html        ✅ template chooser
+│   ├── chooser.css
+│   ├── previews\         ✅ 1000×700 preview cards
+│   ├── aurum\            ✅ light editorial
+│   ├── noir\             ✅ dark cinematic
+│   ├── rawdah\           ✅ emerald Andalusian
+│   ├── blush\            ✅ soft rose modern
+│   └── shared\           ✅ base.css + config.js + app.js
 ├── README.md             ✅ usage and deployment guide
 └── PROJECT.md            ✅ this file
 ```
 
-Temporary test files (`_preview.html`, `_test.html`, `_debug.html`) were used during verification and removed.
+Temporary test files (`_preview.html`, `_test.html`, `_debug.html`, `_qa/`) were used during verification and removed.
 
 ---
 
 ## 3. Final configuration (`js/config.js`)
+
+The four templates use the same fields in **`templates/shared/config.js`**. Keep both files in sync when content changes; the main invitation reads `js/config.js`, the templates read `templates/shared/config.js`.
 
 | Field | Current value | Meaning |
 |---|---|---|
@@ -127,6 +138,22 @@ Temporary test files (`_preview.html`, `_test.html`, `_debug.html`) were used du
 - Soft radial ivory glow behind the intro text
 - Subtle particles and scroll reveals
 - Full reduced-motion fallback
+
+### Template variants
+
+The four templates live under `templates/` and share `shared/base.css`, `shared/config.js`, and `shared/app.js`. Only the markup in each `index.html` and its `style.css` differ.
+
+| # | Template | Direction | Key colors |
+|---|---|---|---|
+| 01 | **Aurum** | Light editorial, generous whitespace, thin gold rules | Ivory `#fbf7ef`, gold `#b08a3e`, ink `#2f2a22` |
+| 02 | **Noir** | Dark cinematic, gold gradient name, grain and halo | Charcoal `#08080a`, gold `#d6b36a`, ivory `#f5eee1` |
+| 03 | **Rawdah** | Emerald Andalusian, horseshoe arch, star pattern, circular counters | Night `#06231c`, gold `#dcc287`, ivory `#f7f1e3` |
+| 04 | **Blush** | Soft modern rose, rounded cards, pill buttons | Cream `#fdf7f1`, rose `#8d5159` / `#b06a72`, gold `#c49a5c` |
+
+- `templates/index.html` + `chooser.css` is the chooser page, with 1000×700 previews from `templates/previews/`.
+- Shared data contract: `[data-text]`, `[data-event]`, `[data-if]`, `[data-guest]`, `[data-if-guest]`, `[data-count]`, `[data-countdown]`, `[data-countdown-done]`, `[data-gallery]`, `[data-lightbox]`, `[data-map]`, `[data-action]`, `[data-intro]`, `[data-page]`, `[data-progress]`, `[data-audio]`.
+- Each template has its own intro, countdown, verse, event card, notes, footer, dock, lightbox, and optional music slot.
+- All four use the same `latinDigits()` normalisation, so every number renders `0-9`.
 
 ---
 
@@ -229,11 +256,33 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | Intro keyboard focus | ✅ lands on `#openBtn`; `main` and floating buttons inert |
 | Lighthouse a11y / best-practices / SEO | ✅ 100 / 100 / 100 |
 
+### Template test results
+
+| Test | Result |
+|---|---|
+| `node --check templates/shared/config.js` | ✅ passed |
+| `node --check templates/shared/app.js` | ✅ passed |
+| Four templates render `خليفة` / `علي العجمي` | ✅ all four |
+| Countdown uses Western digits | ✅ all four |
+| Intro opens, hides, unlocks scroll | ✅ all four |
+| Guest welcome via `?guest=` | ✅ visible, no overflow |
+| Map link | ✅ Google Maps query for `حي الأندلس طرابلس` |
+| Calendar button | ✅ toast «تم تجهيز ملف التقويم» |
+| Share fallback | ✅ toast / native share path |
+| Horizontal overflow at 390 px and 320 px | ✅ none in all four |
+| External requests | ✅ none — fonts, images, scripts all local |
+| Chooser links and previews | ✅ four cards, all images load |
+| Lighthouse after opening the intro | ✅ 100 / 100 / 100 for Aurum, Noir, Rawdah, Blush, chooser |
+| Contrast fixes | ✅ muted gold/rose text darkened; all audits clean |
+
 ### Screenshots checked
 - Intro desktop: 1440×1000
 - Intro mobile: 390×844
 - Full page desktop: 1440×3000
 - Full page mobile: 390×2800
+- Template heroes desktop: 1000×700
+- Template heroes mobile: 390×844 and 320×700
+- Chooser desktop and mobile: 1000×700, 390×844, 320×700
 
 The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, buttons, footer, and mobile wrapping.
 
@@ -255,6 +304,9 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 12. **Western Arabic numerals (0-9) everywhere** — the readable form for Libyan guests; applied at render time so `config.js` can keep Eastern digits without leaking into the page.
 13. **A real `og:image`** — a WhatsApp link is the first impression; the preview now carries the name and date instead of plain text.
 14. **Accessible intro** — initial focus on the seal, `inert` on the page behind it, and print rules that reveal content captured before scrolling.
+15. **Four template variants, one engine** — Aurum, Noir, Rawdah and Blush use shared `base.css` / `config.js` / `app.js` with `data-*` bindings, so content changes happen once and every design stays in sync.
+16. **Distinct art direction per template** — light editorial, dark cinematic, emerald Andalusian, and soft rose modern, each with its own intro and details layout rather than a recolour of the main site.
+17. **Accessibility audited after the intro opens** — `inert` hides the page from the accessibility tree while the intro is up, so Lighthouse was re-run after opening it; low-contrast gold/rose text was darkened until all five pages scored 100.
 
 ---
 
@@ -308,6 +360,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 4. Should music be enabled?
 5. Should any photos be added?
 6. Preferred spelling: the site uses the standard **عقد القران**. If the family prefers **عقد قرأن**, update `occasionShort`, `occasionLine`, the event title, title/meta tags, and README.
+7. Which template should be the public link: the white/gold main invitation or one of Aurum / Noir / Rawdah / Blush?
 
 ---
 
@@ -341,9 +394,10 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 8 | Review pass: print-safe reveals, self-hosted Arabic fonts, `og:image` + preview meta, intro focus/inert, removed dead `--delay`. |
 | 9 | Switched every rendered number to Western Arabic numerals (0-9), with automatic conversion of Eastern digits in `config.js`; regenerated the preview image with the Latin date. |
 | 10 | Updated content to the real details: خليفة علي العجمي, Monday 28 December 2026 at 2:00 PM; regenerated `og-image.jpg` and refreshed the docs. |
+| 11 | Added four premium template variants (Aurum, Noir, Rawdah, Blush), a chooser page with previews, shared template engine/config, mobile and Lighthouse verification, and updated documentation. |
 
 ---
 
 ## 13. One-line summary
 
-A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, calendar file, guest personalization, share, self-hosted Arabic fonts, Western numerals (0-9), and a WhatsApp preview image — and **no RSVP or comments**.
+A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, calendar file, guest personalization, share, self-hosted Arabic fonts, Western numerals (0-9), a WhatsApp preview image, and **four additional premium templates** (Aurum, Noir, Rawdah, Blush) with a chooser page — and **no RSVP or comments**.
