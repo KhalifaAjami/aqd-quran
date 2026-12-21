@@ -93,7 +93,7 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
   title: "عقد القران",
   subtitle: "كتب الكتاب وقراءة الفاتحة",
   dateText: "الاثنين 28 ديسمبر 2026",
-  timeText: "الساعة 2:00 مساءً",
+  timeText: "بعد صلاة الظهر",
   dateISO: "2026-12-28T14:00:00",
   venue: "صالة الماسة",
   address: "الزاوية، ليبيا",
@@ -321,7 +321,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Groom's first name | خليفة |
 | Family name | علي العجمي |
 | Date | الاثنين 28 ديسمبر 2026 |
-| Time | الساعة 2:00 مساءً |
+| Time | بعد صلاة الظهر |
 | Venue | صالة الماسة |
 | Address | الزاوية، ليبيا |
 | Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
@@ -400,6 +400,7 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 10 | Updated content to the real details: خليفة علي العجمي, Monday 28 December 2026 at 2:00 PM; regenerated `og-image.jpg` and refreshed the docs. |
 | 11 | Added four premium template variants (Aurum, Noir, Rawdah, Blush), a chooser page with previews, shared template engine/config, mobile and Lighthouse verification, and updated documentation. |
 | 12 | Confirmed the venue as **صالة الماسة، الزاوية** with the exact Google Maps place link (`mapsUrl` support added to the main site and templates); updated configs, HTML fallbacks, docs, and previews. |
+| 13 | Removed the fixed time; `timeText` now reads **بعد صلاة الظهر** across the main site and all four templates. `dateISO` (14:00) is kept only as the countdown/calendar target. |
 
 ---
 
