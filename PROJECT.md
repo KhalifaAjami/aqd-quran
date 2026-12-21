@@ -44,6 +44,7 @@ E:\New folder\wedding-invitation\
 │   └── app.js            ✅ rendering + interactions, tested
 ├── assets\
 │   ├── fonts\            ✅ Amiri, Aref Ruqaa, Tajawal (Arabic subsets)
+│   ├── music.mp3         ✅ original calm 64 s loop (1.0 MB)
 │   ├── og-image.jpg      ✅ 1200×630 link preview
 │   └── README.txt        ✅ optional music / images notes
 ├── README.md             ✅ usage and deployment guide
@@ -70,7 +71,7 @@ The four alternate templates and the chooser (`templates/`) were removed by requ
 | `dateText` | `"الاثنين 28 ديسمبر 2026"` | Display date |
 | `hijriText` | `""` | Optional Hijri date |
 | `city` | `"الزاوية - عوزه"` | City |
-| `music` | `""` | Optional MP3 path |
+| `music` | `"assets/music.mp3"` | Original calm 64 s loop (set `""` to disable) |
 | `events` | One `aqd-quran` event | Time, venue, address, map |
 | `notes` | 1 note (`حضوركم يشرّفنا`) | Note under the event card |
 | `gallery` | `[]` | Optional images |
@@ -171,9 +172,11 @@ The four alternate templates and the chooser (`templates/`) were removed by requ
 ```
 Shows «أهلاً وسهلاً بـأم خالد» in the hero. No form and no data storage.
 
-### Optional
-- Background music with a floating play/pause button
-- Photo gallery with a lightbox
+### Music and gallery
+- Background music: original calm instrumental loop (`assets/music.mp3`, 64 s, 1.0 MB, 128 kbps stereo), self-hosted with no copyright attribution required
+- Starts only when the guest presses the seal; fades in over 1.8 s to 36% volume; loops seamlessly
+- Floating play/pause button; the guest's mute choice is remembered in `localStorage`
+- Photo gallery with a lightbox (optional, empty by default)
 
 ### Typography and numerals
 - Amiri, Aref Ruqaa and Tajawal self-hosted in `assets/fonts/` — no Google Fonts, no external requests
@@ -234,6 +237,8 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | `og:image` | ✅ `assets/og-image.jpg`, 56 KB, 1200×630 |
 | Print before scrolling | ✅ `.reveal` forced visible, scroll lock released |
 | Intro keyboard focus | ✅ lands on `#openBtn`; `main` and floating buttons inert |
+| Music playback | ✅ `assets/music.mp3` 64.0 s, loop, fades in to 0.36 after opening, no errors |
+| Music mute memory | ✅ pause button shows «تشغيل الموسيقى»; muted state persists and skips autoplay |
 | Lighthouse a11y / best-practices / SEO | ✅ 100 / 100 / 100 |
 
 ### Screenshots checked
@@ -264,6 +269,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 14. **Accessible intro** — initial focus on the seal, `inert` on the page behind it, and print rules that reveal content captured before scrolling.
 15. **One design only** — the four alternate templates (Aurum, Noir, Rawdah, Blush) and the chooser page were removed by request; the white/gold main invitation is the single public design.
 16. **Accessibility audited after the intro opens** — `inert` hides the page from the accessibility tree while the intro is up, so Lighthouse was re-run after opening it; low-contrast gold text was darkened until the audit scored 100.
+17. **Soft, optional music** — an original, self-generated calm loop (oud/flute-like plucks, warm pad, D-minor progression) avoids copyright issues and external requests; it only starts after the seal is pressed, fades in gently at 36% volume, and respects a remembered mute choice.
 
 ---
 
@@ -280,7 +286,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
 | City | الزاوية - عوزه |
 | Hijri date | empty |
-| Music | empty |
+| Music | `assets/music.mp3` (64 s calm loop, 1.0 MB) |
 | Photos | empty |
 
 ---
@@ -314,9 +320,8 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 1. Should the address line show a more detailed street/neighbourhood than `الزاوية - عوزه`? (The map link already opens the exact hall pin.)
 2. Does the groom invite personally, or does his father/family issue the invitation? Current copy is personal: **يتشرف خليفة علي العجمي بدعوتكم لحضور عقد القران**.
 3. Should the Hijri date be displayed?
-4. Should music be enabled?
-5. Should any photos be added?
-6. Preferred spelling: the site uses the standard **عقد القران**. If the family prefers **عقد قرأن**, update `occasionShort`, `occasionLine`, the event title, title/meta tags, and README.
+4. Should any photos be added?
+5. Preferred spelling: the site uses the standard **عقد القران**. If the family prefers **عقد قرأن**, update `occasionShort`, `occasionLine`, the event title, title/meta tags, and README.
 
 ---
 
@@ -359,6 +364,7 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 17 | Removed «صُنعت بمحبة» from the footer in the main site, all four templates, and the chooser, with its CSS. |
 | 18 | Design-review pass on the main invitation: fixed intro seal collapse on short/landscape screens, added a styled no-JS fallback, raised text contrast to WCAG AA (`--muted #726450`, `--gold-dark #826022`, darker seal), removed the hint opacity pulse, fixed the countdown finished-state heading, made focus rings visible (`--gold-deep`, no outline on `main`), kept the hero CTA reachable at 320px, tied the intro hint to `#openBtn` and trapped Tab in the intro, RTL progress fill, safer guest welcome & escaped map URL, lightbox alt/inert, print rules, unified meta descriptions, and regenerated `og-image.jpg` with larger details. |
 | 19 | Removed the four alternate templates, previews and chooser page (`templates/`) by request; kept the white/gold main invitation as the only design and cleaned the docs. |
+| 20 | Added an original calm 64 s instrumental loop (`assets/music.mp3`, 128 kbps stereo, 1.0 MB) with gentle fade-in at 36% volume, play/pause button state (`aria-pressed`), and remembered mute preference; updated docs. |
 
 ---
 

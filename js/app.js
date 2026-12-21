@@ -368,6 +368,39 @@
   /* ---------- الموسيقى ---------- */
 
   const audio = $("#audio");
+  const MUSIC_VOLUME = 0.36;
+  const MUSIC_MUTED_KEY = "invite-music-muted";
+  let musicMuted = false;
+  let musicFade = null;
+
+  try {
+    musicMuted = window.localStorage.getItem(MUSIC_MUTED_KEY) === "1";
+  } catch {
+    /* التخزين المحلي غير متاح */
+  }
+
+  function rememberMusicMuted() {
+    try {
+      window.localStorage.setItem(MUSIC_MUTED_KEY, musicMuted ? "1" : "0");
+    } catch {
+      /* تجاهل */
+    }
+  }
+
+  function fadeMusic(target, duration = 1200) {
+    window.clearInterval(musicFade);
+    const from = audio.volume;
+    const steps = Math.max(1, Math.round(duration / 50));
+    let step = 0;
+
+    musicFade = window.setInterval(() => {
+      step += 1;
+      const progress = Math.min(1, step / steps);
+      const eased = 1 - Math.pow(1 - progress, 2);
+      audio.volume = Math.min(1, Math.max(0, from + (target - from) * eased));
+      if (progress >= 1) window.clearInterval(musicFade);
+    }, 50);
+  }
 
   function initMusic() {
     if (!cfg.music || !audio) return;
@@ -376,24 +409,32 @@
     if (!button) return;
 
     audio.src = cfg.music;
-    audio.volume = 0.5;
+    audio.volume = MUSIC_VOLUME;
     button.hidden = false;
 
     const sync = () => {
       const playing = !audio.paused;
       button.classList.toggle("is-playing", playing);
       button.setAttribute("aria-label", playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى");
+      button.setAttribute("aria-pressed", playing ? "true" : "false");
       button.innerHTML = icon(playing ? "pause" : "music");
     };
 
     button.addEventListener("click", async () => {
       if (audio.paused) {
+        musicMuted = false;
+        rememberMusicMuted();
+        audio.volume = 0;
         try {
           await audio.play();
+          fadeMusic(MUSIC_VOLUME, 900);
         } catch {
+          audio.volume = MUSIC_VOLUME;
           toast("تعذّر تشغيل الموسيقى");
         }
       } else {
+        musicMuted = true;
+        rememberMusicMuted();
         audio.pause();
       }
       sync();
@@ -405,17 +446,20 @@
   }
 
   function startMusic() {
-    if (!cfg.music || !audio) return;
+    if (!cfg.music || !audio || musicMuted) return;
 
-    audio.volume = 0.5;
+    audio.volume = 0;
     audio.play().then(() => {
+      fadeMusic(MUSIC_VOLUME, 1800);
       const button = $("#musicBtn");
       if (button) {
         button.classList.add("is-playing");
         button.innerHTML = icon("pause");
         button.setAttribute("aria-label", "إيقاف الموسيقى");
+        button.setAttribute("aria-pressed", "true");
       }
     }).catch(() => {
+      audio.volume = MUSIC_VOLUME;
       /* بعض المتصفحات تمنع التشغيل التلقائي — يبقى الزر متاحاً */
     });
   }
