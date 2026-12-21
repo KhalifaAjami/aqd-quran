@@ -35,6 +35,7 @@ The groom's name is the focus of the invitation. The site is white and gold, mob
 
 ```
 E:\New folder\wedding-invitation\
+├── .nojekyll              ✅ disables Jekyll processing on GitHub Pages
 ├── index.html            ✅ final structure
 ├── css\
 │   ├── fonts.css         ✅ self-hosted Arabic @font-face
@@ -185,9 +186,9 @@ Shows «أهلاً وسهلاً بـأم خالد» in the hero. No form and no 
 - Eastern Arabic-Indic digits (`٠-٩`) typed in `config.js` are converted at render time, so dates/times never render half-Eastern
 
 ### Link preview
-- `og:image`, `twitter:image` and static `og:title` / `og:description` in `index.html`
+- `og:image`, `twitter:image` (absolute URLs on `https://khalifajami.github.io/aqd-quran/`), `og:url`, and static `og:title` / `og:description` in `index.html`
 - `assets/og-image.jpg` — 1200×630, same white/gold language as the page
-- JS refreshes the meta tags with `config.js` values, but scrapers read the static ones
+- JS refreshes the description/title meta tags with `config.js` values, but scrapers read the static ones
 
 ### Removed by request
 - Attendance confirmation / RSVP form
@@ -293,25 +294,27 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 
 ## 9. Deployment
 
-### Netlify Drop
+### Netlify Drop (alternative)
 1. Open [app.netlify.com/drop](https://app.netlify.com/drop).
 2. Drag the project folder.
 3. Copy the generated link.
 
-### GitHub Pages
-1. Push the folder to GitHub.
-2. Settings → Pages → deploy from `main` / root.
+### GitHub Pages (current deployment)
+- Repository: `KhalifaAjami/aqd-quran` (public), branch `main`, folder `/`, `.nojekyll` present.
+- Live URL: **https://khalifajami.github.io/aqd-quran/**
+- `og:url`, `og:image`, and `twitter:image` in `index.html` point to that absolute URL.
+- Update later with `git add -A && git commit -m "update" && git push`; Pages refreshes within a minute or two.
 
-### Vercel
+### Vercel (alternative)
 1. Push to GitHub.
 2. Import at [vercel.com](https://vercel.com); no build settings.
 
 ### Before sending
-- Replace all placeholders.
 - Test on a real phone over mobile data.
-- Keep the link private (`noindex, nofollow` is already set).
+- Keep the link private (`noindex, nofollow` is already set); note the repository is public on GitHub.
+- Send the link to yourself on WhatsApp to confirm the preview image (the first scrape can be cached for a while).
 - Compress optional images to WebP.
-- Optionally rename the folder from `wedding-invitation` to `aqd-quran-invitation`; the name is legacy only.
+- Optionally rename the folder from `wedding-invitation` to `aqd-quran`; the name is legacy only.
 
 ---
 
@@ -365,6 +368,7 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 18 | Design-review pass on the main invitation: fixed intro seal collapse on short/landscape screens, added a styled no-JS fallback, raised text contrast to WCAG AA (`--muted #726450`, `--gold-dark #826022`, darker seal), removed the hint opacity pulse, fixed the countdown finished-state heading, made focus rings visible (`--gold-deep`, no outline on `main`), kept the hero CTA reachable at 320px, tied the intro hint to `#openBtn` and trapped Tab in the intro, RTL progress fill, safer guest welcome & escaped map URL, lightbox alt/inert, print rules, unified meta descriptions, and regenerated `og-image.jpg` with larger details. |
 | 19 | Removed the four alternate templates, previews and chooser page (`templates/`) by request; kept the white/gold main invitation as the only design and cleaned the docs. |
 | 20 | Added an original calm 64 s instrumental loop (`assets/music.mp3`, 128 kbps stereo, 1.0 MB) with gentle fade-in at 36% volume, play/pause button state (`aria-pressed`), and remembered mute preference; updated docs. |
+| 21 | Deployed to GitHub Pages at **https://khalifajami.github.io/aqd-quran/** (repo `KhalifaAjami/aqd-quran`, branch `main`, `.nojekyll`); made `og:image`/`twitter:image` absolute and added `og:url`; updated docs. |
 
 ---
 
