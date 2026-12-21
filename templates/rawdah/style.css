@@ -681,12 +681,6 @@ body.rawdah {
   color: var(--muted);
 }
 
-.rawdah .foot__love {
-  margin-top: 18px;
-  font-size: 0.76rem;
-  color: var(--gold);
-}
-
 .rawdah .foot__year {
   margin-top: 2px;
   font-size: 0.7rem;
@@ -785,7 +779,6 @@ body.rawdah {
   .rawdah .panel__note,
   .rawdah .count__num,
   .rawdah .intro__bismillah,
-  .rawdah .foot__love,
   .rawdah .top__seal {
     color: #6f541e !important;
   }

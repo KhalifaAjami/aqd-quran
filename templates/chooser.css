@@ -499,12 +499,6 @@ button {
   color: var(--muted);
 }
 
-.foot__love {
-  margin-top: 14px;
-  font-size: 0.72rem;
-  color: var(--gold-deep);
-}
-
 .foot__year {
   margin-top: 2px;
   font-size: 0.68rem;

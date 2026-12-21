@@ -702,12 +702,6 @@ body.noir {
   color: var(--muted);
 }
 
-.noir .foot__love {
-  margin-top: 18px;
-  font-size: 0.76rem;
-  color: var(--gold);
-}
-
 .noir .foot__year {
   margin-top: 2px;
   font-size: 0.7rem;
@@ -773,7 +767,6 @@ body.noir {
   .noir .eyebrow,
   .noir .verse__mark,
   .noir .count__num,
-  .noir .foot__love,
   .noir .card__badge,
   .noir .card__note {
     color: #6f541e !important;

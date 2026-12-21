@@ -78,7 +78,7 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
 | `dateISO` | `"2026-12-28T14:00:00"` | Countdown target, local time |
 | `dateText` | `"الاثنين 28 ديسمبر 2026"` | Display date |
 | `hijriText` | `""` | Optional Hijri date |
-| `city` | `"الزاوية، ليبيا"` | City |
+| `city` | `"الزاوية - عوزه"` | City |
 | `music` | `""` | Optional MP3 path |
 | `events` | One `aqd-quran` event | Time, venue, address, map |
 | `notes` | 1 note (`حضوركم يشرّفنا`) | Note under the event card |
@@ -96,7 +96,7 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
   timeText: "بعد صلاة الظهر",
   dateISO: "2026-12-28T14:00:00",
   venue: "صالة الماسة",
-  address: "الزاوية، ليبيا",
+  address: "الزاوية - عوزه",
   note: "بحضور الأهل والأقارب",
   mapsUrl: "https://maps.app.goo.gl/5jehwXruMtb8YbEq6",
   mapsQuery: "صالة الماسة الزاوية ليبيا",
@@ -219,6 +219,7 @@ Shows «أهلاً بك يا أم خالد» in the hero. No form and no data st
 - «أضف للتقويم» button and the `.ics` generator (main site + all four templates)
 - Share / copy-invitation floating button (main site + all four template docks)
 - Two event notes: «الدعوة شخصية ومخصصة لحامليها فقط» and «نرجو الحضور في الموعد المحدد»
+- Footer line «صُنعت بمحبة» (main site, four templates, chooser)
 
 No traces of these features remain in the HTML, JavaScript, or CSS.
 
@@ -323,7 +324,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Venue | صالة الماسة |
 | Address | الزاوية - عوزه |
 | Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
-| City | الزاوية، ليبيا |
+| City | الزاوية - عوزه |
 | Hijri date | empty |
 | Music | empty |
 | Photos | empty |
@@ -356,7 +357,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 
 ## 10. Open questions
 
-1. Should the address line show a more detailed street/neighbourhood than `الزاوية، ليبيا`? (The map link already opens the exact hall pin.)
+1. Should the address line show a more detailed street/neighbourhood than `الزاوية - عوزه`? (The map link already opens the exact hall pin.)
 2. Does the groom invite personally, or does his father/family issue the invitation? Current copy is personal: **يتشرف خليفة علي العجمي بدعوتكم لحضور عقد القران**.
 3. Should the Hijri date be displayed?
 4. Should music be enabled?
@@ -400,8 +401,9 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 12 | Confirmed the venue as **صالة الماسة، الزاوية** with the exact Google Maps place link (`mapsUrl` support added to the main site and templates); updated configs, HTML fallbacks, docs, and previews. |
 | 13 | Removed the fixed time; `timeText` now reads **بعد صلاة الظهر** across the main site and all four templates. `dateISO` (14:00) is kept only as the countdown target. |
 | 14 | Removed «أضف للتقويم» buttons and the `.ics` generator from the main site and all four templates; kept only the note «حضوركم يشرّفنا»; changed the address to **الزاوية - عوزه**; fixed the Aurum ticker to `ZAWIYA`; regenerated previews. |
-
-| 15 | Removed the share / copy-invitation floating button from the main site and all four templates, along with its share/toast logic and CSS; regenerated previews and updated docs. |
+| 15 | Removed the share / copy-invitation floating button from the main site and all four templates, along with its share/toast logic and CSS; updated docs. |
+| 16 | Unified the location everywhere (hero, intro meta, meta descriptions, chooser footer, docs) to **الزاوية - عوزه**; regenerated `og-image.jpg` and previews. |
+| 17 | Removed «صُنعت بمحبة» from the footer in the main site, all four templates, and the chooser, with its CSS. |
 
 ---
 

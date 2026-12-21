@@ -728,12 +728,6 @@ body.aurum {
   color: var(--muted);
 }
 
-.aurum .foot__love {
-  margin-top: 18px;
-  font-size: 0.78rem;
-  color: var(--gold-deep);
-}
-
 .aurum .foot__year {
   margin-top: 2px;
   font-size: 0.72rem;

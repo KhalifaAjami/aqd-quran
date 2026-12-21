@@ -79,7 +79,7 @@ events: [
     timeText: "بعد صلاة الظهر",
     dateISO: "2026-12-28T14:00:00",
     venue: "صالة الماسة",
-    address: "الزاوية، ليبيا",
+    address: "الزاوية - عوزه",
     note: "بحضور الأهل والأقارب",
     mapsUrl: "https://maps.app.goo.gl/5jehwXruMtb8YbEq6",
     mapsQuery: "صالة الماسة الزاوية ليبيا",

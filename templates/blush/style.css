@@ -693,12 +693,6 @@ body.blush {
   color: var(--muted);
 }
 
-.blush .foot__love {
-  margin-top: 18px;
-  font-size: 0.76rem;
-  color: var(--rose-deep);
-}
-
 .blush .foot__year {
   margin-top: 2px;
   font-size: 0.7rem;
