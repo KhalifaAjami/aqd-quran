@@ -73,27 +73,21 @@
 
   function renderIdentity() {
     const name = fullName();
+    const venue = Array.isArray(cfg.events) && cfg.events[0] ? cfg.events[0].venue : "";
+    const descriptionText = latinDigits(
+      `دعوة ${occasion()} — ${name} — ${cfg.dateText} — ${[venue, cfg.city].filter(Boolean).join("، ")}`
+    );
 
     document.title = `${name} — ${occasion()}`;
 
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute(
-        "content",
-        latinDigits(`دعوة ${occasion()} — ${name} — ${cfg.dateText} — ${cfg.city}`)
-      );
-    }
+    [['meta[name="description"]'], ['meta[property="og:description"]'], ['meta[name="twitter:description"]']]
+      .forEach(([selector]) => {
+        const tag = document.querySelector(selector);
+        if (tag) tag.setAttribute("content", descriptionText);
+      });
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute("content", `${occasion()} — ${name}`);
-
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        latinDigits([cfg.occasionLine, cfg.dateText, cfg.city].filter(Boolean).join(" — "))
-      );
-    }
 
     setText("#introName", cfg.groom);
     setText("#introOccasion", occasion());
@@ -128,7 +122,7 @@
     if (guestName) {
       const welcome = $("#guestWelcome");
       if (welcome) {
-        welcome.textContent = `أهلاً بك يا ${guestName}`;
+        welcome.textContent = latinDigits(`أهلاً وسهلاً بـ${guestName}`);
         welcome.hidden = false;
       }
     }
@@ -164,6 +158,10 @@
       if (difference <= 0) {
         root.hidden = true;
         if (done) done.hidden = false;
+        const kicker = $("#countdownKicker");
+        const title = $("#countdownTitle");
+        if (kicker) kicker.textContent = "بفضل الله";
+        if (title) title.textContent = "تمّ بعون الله";
         window.clearInterval(timer);
         return;
       }
@@ -228,7 +226,7 @@
           <ul class="event-card__meta">${metaRows}</ul>
           ${event.note ? `<p class="event-card__note">${display(event.note)}</p>` : ""}
           <div class="event-card__actions">
-            <a class="btn" href="${mapURL(event)}" target="_blank" rel="noopener">${icon("pin")} الموقع</a>
+            <a class="btn" href="${escapeHTML(mapURL(event))}" target="_blank" rel="noopener">${icon("pin")} الموقع</a>
           </div>
         </article>
       `;
@@ -278,9 +276,15 @@
     const image = $("#lightboxImg");
     if (!box || !image) return;
     lastFocused = trigger || null;
+    const thumb = trigger ? trigger.querySelector("img") : null;
     image.src = source;
+    image.alt = (thumb && thumb.alt) || "صورة من ألبوم المناسبة";
     box.hidden = false;
     document.body.classList.add("lightbox-open");
+    const background = $$("main, #musicBtn");
+    background.forEach((element) => {
+      element.inert = true;
+    });
     $("#lightboxClose")?.focus();
   }
 
@@ -290,7 +294,12 @@
     if (!box || !image) return;
     box.hidden = true;
     image.src = "";
+    image.alt = "";
     document.body.classList.remove("lightbox-open");
+    const background = $$("main, #musicBtn");
+    background.forEach((element) => {
+      element.inert = false;
+    });
     if (lastFocused) lastFocused.focus();
   }
 
@@ -343,7 +352,17 @@
       }, reduceMotion ? 80 : 1500);
     };
 
+    const isActive = () => !intro.hidden && !intro.classList.contains("is-open");
+
     button.addEventListener("click", open);
+
+    /* حصر Tab على زر الفتح أثناء شاشة الافتتاح */
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && isActive()) {
+        event.preventDefault();
+        button.focus({ preventScroll: true });
+      }
+    });
   }
 
   /* ---------- الموسيقى ---------- */

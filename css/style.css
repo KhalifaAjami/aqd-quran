@@ -6,20 +6,18 @@
   --white: #ffffff;
   --ivory: #fffdf8;
   --champagne: #f8f0e0;
-  --champagne-2: #f2e5cc;
-  --paper: #ffffff;
   --gold: #c2a24a;
   --gold-light: #e8d5a2;
-  --gold-dark: #8a6a28;
+  --gold-dark: #826022;
   --gold-deep: #6f541e;
   --ink: #2f2a22;
-  --muted: #8a7b66;
+  --muted: #726450;
   --line: rgba(194, 162, 74, 0.34);
-  --shadow: 0 24px 70px rgba(120, 90, 30, 0.13);
   --font-display: "Amiri", serif;
   --font-heading: "Amiri", serif;
   --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
   --font-quran: "Amiri", serif;
+  --font-calligraphy: "Aref Ruqaa", serif;
 }
 
 *,
@@ -76,13 +74,18 @@ button {
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--gold-deep);
   color: var(--white);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 3px solid var(--gold-deep);
   outline-offset: 4px;
+}
+
+main:focus,
+main:focus-visible {
+  outline: none;
 }
 
 .container {
@@ -97,11 +100,11 @@ button {
 .progress {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 3px;
   width: 0;
   z-index: 300;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  background: linear-gradient(to left, var(--gold-dark), var(--gold-light));
 }
 
 /* ============================================================
@@ -191,6 +194,10 @@ button {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
+.intro__content > * {
+  flex-shrink: 0;
+}
+
 .intro.is-open .intro__content {
   opacity: 0;
   transform: scale(0.94);
@@ -276,8 +283,8 @@ button {
   border: 2px solid var(--gold-dark);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 26%, #dcc07a, #b28d3c 62%, #96742c),
-    var(--gold);
+    radial-gradient(circle at 32% 26%, #a98236, #816021 62%, #654c1a),
+    var(--gold-dark);
   color: var(--white);
   cursor: pointer;
   box-shadow:
@@ -305,17 +312,16 @@ button {
 }
 
 .seal__monogram {
-  font-family: "Aref Ruqaa", serif;
-  font-size: 1.45rem;
+  font-family: var(--font-calligraphy);
+  font-size: 1.85rem;
   line-height: 1;
-  text-shadow: 0 1px 2px rgba(90, 60, 10, 0.3);
+  text-shadow: 0 1px 2px rgba(40, 25, 5, 0.35);
 }
 
 .intro__hint {
   margin: 0;
   color: var(--muted);
-  font-size: 0.74rem;
-  animation: hintPulse 2.4s ease-in-out infinite;
+  font-size: 0.82rem;
 }
 
 .intro__particles {
@@ -350,11 +356,6 @@ button {
   }
 }
 
-@keyframes hintPulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.95; }
-}
-
 @keyframes floatUp {
   0% {
     transform: translate3d(0, 20px, 0);
@@ -375,9 +376,17 @@ button {
 
 .hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
   padding: clamp(50px, 8vw, 88px) 0 clamp(56px, 8vw, 88px);
   overflow: hidden;
   background: var(--ivory);
+}
+
+.hero > .container {
+  position: relative;
 }
 
 .hero__pattern {
@@ -569,12 +578,6 @@ button {
   text-align: center;
 }
 
-.section-sub {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
 .divider {
   width: 160px;
   height: 24px;
@@ -651,7 +654,7 @@ button {
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .countdown__done {
@@ -715,7 +718,7 @@ button {
   background: rgba(194, 162, 74, 0.1);
   border: 1px solid rgba(194, 162, 74, 0.3);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
 }
 
 .event-card__icon svg {
@@ -766,7 +769,7 @@ button {
 
 .event-card__meta small {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
 }
 
 .event-card__note {
@@ -776,7 +779,7 @@ button {
   color: var(--gold-dark);
   background: rgba(194, 162, 74, 0.09);
   border-radius: 8px;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
 .event-card__actions {
@@ -796,7 +799,7 @@ button {
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .notes li::before {
@@ -931,7 +934,7 @@ button {
   background: var(--white);
   border: 1px solid var(--gold);
   border-radius: 50%;
-  font-family: "Aref Ruqaa", serif;
+  font-family: var(--font-calligraphy);
   font-size: 1rem;
 }
 
@@ -952,7 +955,7 @@ button {
 .footer__year {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 
 /* ============================================================
@@ -962,6 +965,7 @@ button {
 .music {
   position: fixed;
   bottom: 18px;
+  right: 18px;
   z-index: 80;
   display: grid;
   place-items: center;
@@ -976,10 +980,6 @@ button {
   backdrop-filter: blur(6px);
   cursor: pointer;
   transition: transform 0.2s, background 0.2s;
-}
-
-.music {
-  right: 18px;
 }
 
 .music:hover {
@@ -1075,6 +1075,65 @@ button {
   cursor: pointer;
 }
 
+.lightbox__close:focus-visible {
+  outline-color: var(--gold-light);
+}
+
+/* ============================================================
+   بديل عند تعطيل JavaScript
+   ============================================================ */
+
+.nojs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100vh;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--ivory);
+}
+
+.nojs__kicker {
+  margin: 0;
+  color: var(--gold-dark);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+}
+
+.nojs__names {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  line-height: 1.4;
+  color: var(--gold-dark);
+}
+
+.nojs__line {
+  margin: 0;
+  color: var(--gold-dark);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.nojs__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nojs .btn {
+  margin-top: 10px;
+}
+
+.nojs__note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 /* ============================================================
    الحركة عند التمرير
    ============================================================ */
@@ -1140,6 +1199,115 @@ button {
   }
 }
 
+@media (max-width: 340px) {
+  .hero {
+    padding: 24px 0 36px;
+  }
+
+  .arch {
+    padding: 42px 16px 26px;
+  }
+
+  .bismillah {
+    font-size: 0.9rem;
+  }
+
+  .ayah {
+    margin-top: 6px;
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+
+  .hero__host {
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  .hero__names {
+    font-size: 3rem;
+  }
+
+  .hero__family {
+    font-size: 1.12rem;
+  }
+
+  .hero__line {
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+
+  .arch .divider {
+    margin: 8px auto;
+  }
+
+  .hero__meta {
+    gap: 4px 12px;
+    font-size: 0.84rem;
+  }
+
+  .hero__cta {
+    margin-top: 16px;
+    padding: 9px 20px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* الشاشات القصيرة جداً (الهاتف الأفقي) — يبقى الخاتم كاملاً ويُمرَّر المحتوى من الأعلى */
+@media (max-height: 500px) {
+  .intro__content {
+    justify-content: flex-start;
+    padding-block: 10px;
+  }
+
+  .intro__kicker {
+    font-size: 0.8rem;
+  }
+
+  .intro__ornament {
+    width: 56px;
+    height: 28px;
+    margin: 2px 0 0;
+  }
+
+  .intro__names {
+    font-size: clamp(2rem, 10vh, 3.2rem);
+    line-height: 1.25;
+  }
+
+  .intro__family {
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .intro__occasion {
+    margin-top: 0;
+    font-size: 0.92rem;
+  }
+
+  .intro__date {
+    margin-top: 0;
+    font-size: 0.82rem;
+  }
+
+  .seal {
+    width: 84px;
+    height: 84px;
+    margin: 10px auto 8px;
+  }
+
+  .seal__monogram {
+    font-size: 1.55rem;
+  }
+
+  .intro__hint {
+    font-size: 0.78rem;
+  }
+}
+
 /* ============================================================
    تقليل الحركة
    ============================================================ */
@@ -1193,6 +1361,9 @@ button {
 
   body {
     background: #fff;
+    color: #2f2a22;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .hero,
@@ -1200,6 +1371,29 @@ button {
   .events,
   .gallery,
   .footer {
+    break-inside: auto;
+    padding-block: 28px;
+  }
+
+  .arch,
+  .event-card,
+  .section-head,
+  .countdown,
+  .notes,
+  .footer__seal {
     break-inside: avoid;
+  }
+
+  .arch {
+    box-shadow: none;
+  }
+
+  .event-card__actions .btn::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75rem;
+    font-weight: 400;
+    direction: ltr;
+    unicode-bidi: embed;
+    overflow-wrap: anywhere;
   }
 }

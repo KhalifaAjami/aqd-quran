@@ -119,18 +119,17 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
 | `--white` | `#ffffff` | Cards |
 | `--ivory` | `#fffdf8` | Page background |
 | `--champagne` | `#f8f0e0` | Alternating sections, intro doors |
-| `--champagne-2` | `#f2e5cc` | Secondary surfaces |
 | `--gold` | `#c2a24a` | Borders, ornaments |
 | `--gold-light` | `#e8d5a2` | Soft highlights |
-| `--gold-dark` | `#8a6a28` | Headings, primary gold text |
-| `--gold-deep` | `#6f541e` | Hover and toast |
+| `--gold-dark` | `#826022` | Headings, primary gold text (AA on ivory & champagne) |
+| `--gold-deep` | `#6f541e` | Hover, toast, focus ring, selection |
 | `--ink` | `#2f2a22` | Body text |
-| `--muted` | `#8a7b66` | Secondary text |
+| `--muted` | `#726450` | Secondary text (AA on white, ivory & champagne) |
 
 ### Typography
 
-- **Amiri 700** — the groom's name, section titles, Quranic text
-- **Aref Ruqaa** — family name, footer name, calligraphic accents
+- **Amiri 700** — the groom's name, family name, section titles, Quranic text
+- **Aref Ruqaa** — seal monogram and footer seal (calligraphic accents)
 - **Tajawal** — body, buttons, UI
 
 ### Visual language
@@ -404,6 +403,7 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 15 | Removed the share / copy-invitation floating button from the main site and all four templates, along with its share/toast logic and CSS; updated docs. |
 | 16 | Unified the location everywhere (hero, intro meta, meta descriptions, chooser footer, docs) to **الزاوية - عوزه**; regenerated `og-image.jpg` and previews. |
 | 17 | Removed «صُنعت بمحبة» from the footer in the main site, all four templates, and the chooser, with its CSS. |
+| 18 | Design-review pass on the main invitation: fixed intro seal collapse on short/landscape screens, added a styled no-JS fallback, raised text contrast to WCAG AA (`--muted #726450`, `--gold-dark #826022`, darker seal), removed the hint opacity pulse, fixed the countdown finished-state heading, made focus rings visible (`--gold-deep`, no outline on `main`), kept the hero CTA reachable at 320px, tied the intro hint to `#openBtn` and trapped Tab in the intro, RTL progress fill, safer guest welcome & escaped map URL, lightbox alt/inert, print rules, unified meta descriptions, and regenerated `og-image.jpg` with larger details. |
 
 ---
 
