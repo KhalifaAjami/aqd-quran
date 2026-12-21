@@ -109,7 +109,7 @@ index.html?guest=أم خالد
 في واتساب استخدم رابطاً مشفراً:
 
 ```
-https://khalifajami.github.io/aqd-quran/?guest=%D8%A3%D9%85%20%D8%AE%D8%A7%D9%84%D8%AF
+https://khalifaajami.github.io/aqd-quran/?guest=%D8%A3%D9%85%20%D8%AE%D8%A7%D9%84%D8%AF
 ```
 
 لا يحتوي الموقع على نموذج رد، لذلك لا يُطلب من الضيف أي تأكيد.
@@ -177,7 +177,7 @@ gallery: [
 - صورة معاينة الرابط في `assets/og-image.jpg` بمقاس 1200×630.
   عند تغيير الاسم أو التاريخ، أعد إنشاء الصورة بنفس المقاس.
 - **مهم:** مسار `og:image` و`twitter:image` و`og:url` في `index.html` مضبوط حالياً على الرابط المنشور
-  `https://khalifajami.github.io/aqd-quran/`. إذا غيّرت اسم المستودع أو النطاق، حدّث هذه الروابط الثلاثة
+  `https://khalifaajami.github.io/aqd-quran/`. إذا غيّرت اسم المستودع أو النطاق، حدّث هذه الروابط الثلاثة
   ثم أعد اختبار المعاينة في واتساب (قد يحتفظ واتساب بالمعاينة القديمة بعض الوقت).
 
 ---
@@ -186,7 +186,7 @@ gallery: [
 
 ### GitHub Pages (الرابط الحالي)
 - المستودع: `KhalifaAjami/aqd-quran` (عام / public)
-- الرابط: **https://khalifajami.github.io/aqd-quran/**
+- الرابط: **https://khalifaajami.github.io/aqd-quran/**
 - النشر: من الفرع `main` والمجلد `/` (root)، مع ملف `.nojekyll`.
 - لتحديث الدعوة لاحقاً:
 
