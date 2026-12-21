@@ -186,6 +186,7 @@
   /* ---------- تفاصيل المناسبة ---------- */
 
   function mapURL(event) {
+    if (event.mapsUrl) return event.mapsUrl;
     const query = event.mapsQuery || [event.venue, event.address, cfg.city].filter(Boolean).join(" ");
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   }

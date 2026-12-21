@@ -78,7 +78,7 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
 | `dateISO` | `"2026-12-28T14:00:00"` | Countdown target, local time |
 | `dateText` | `"الاثنين 28 ديسمبر 2026"` | Display date |
 | `hijriText` | `""` | Optional Hijri date |
-| `city` | `"طرابلس، ليبيا"` | City |
+| `city` | `"الزاوية، ليبيا"` | City |
 | `music` | `""` | Optional MP3 path |
 | `events` | One `aqd-quran` event | Time, venue, address, map |
 | `notes` | 3 notes | Personal invite, welcome, punctuality |
@@ -95,14 +95,18 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
   dateText: "الاثنين 28 ديسمبر 2026",
   timeText: "الساعة 2:00 مساءً",
   dateISO: "2026-12-28T14:00:00",
-  venue: "منزل العريس",
-  address: "حي الأندلس، طرابلس",
+  venue: "صالة الماسة",
+  address: "الزاوية، ليبيا",
   note: "بحضور الأهل والأقارب",
-  mapsQuery: "حي الأندلس طرابلس",
+  mapsUrl: "https://maps.app.goo.gl/5jehwXruMtb8YbEq6",
+  mapsQuery: "صالة الماسة الزاوية ليبيا",
   icon: "rings",
   accent: "gold"
 }
 ```
+
+- `mapsUrl` is the exact Google Maps place link and wins over `mapsQuery`.
+- `mapsQuery` is the fallback search text when `mapsUrl` is empty.
 
 ---
 
@@ -238,10 +242,10 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | Hero line | `بدعوتكم لحضور عقد القران` |
 | Event card | `عقد القران` / `كتب الكتاب وقراءة الفاتحة` |
 | Countdown values | `23` days, `02` hours, `28` minutes, `54` seconds at test time |
-| Map link | Google Maps query for `حي الأندلس طرابلس` |
+| Map link | ✅ direct place link `maps.app.goo.gl/5jehwXruMtb8YbEq6` |
 | ICS download | `aqd-quran.ics` |
 | ICS summary | `عقد القران — خليفة علي العجمي` |
-| ICS location | `منزل العريس، حي الأندلس، طرابلس` |
+| ICS location | `صالة الماسة، الزاوية، ليبيا` |
 | Guest link | `?guest=أم خالد` → welcome visible |
 | RSVP section present | ❌ no (correct) |
 | Comments section present | ❌ no (correct) |
@@ -266,7 +270,7 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | Countdown uses Western digits | ✅ all four |
 | Intro opens, hides, unlocks scroll | ✅ all four |
 | Guest welcome via `?guest=` | ✅ visible, no overflow |
-| Map link | ✅ Google Maps query for `حي الأندلس طرابلس` |
+| Map link | ✅ direct place link, all four templates |
 | Calendar button | ✅ toast «تم تجهيز ملف التقويم» |
 | Share fallback | ✅ toast / native share path |
 | Horizontal overflow at 390 px and 320 px | ✅ none in all four |
@@ -318,10 +322,10 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Family name | علي العجمي |
 | Date | الاثنين 28 ديسمبر 2026 |
 | Time | الساعة 2:00 مساءً |
-| Venue | منزل العريس (يحتاج تأكيداً) |
-| Address | حي الأندلس، طرابلس (يحتاج تأكيداً) |
-| Map query | حي الأندلس طرابلس |
-| City | طرابلس، ليبيا |
+| Venue | صالة الماسة |
+| Address | الزاوية، ليبيا |
+| Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
+| City | الزاوية، ليبيا |
 | Hijri date | empty |
 | Music | empty |
 | Photos | empty |
@@ -354,7 +358,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 
 ## 10. Open questions
 
-1. Confirm the venue and address (currently `منزل العريس` / `حي الأندلس، طرابلس`).
+1. Should the address line show a more detailed street/neighbourhood than `الزاوية، ليبيا`? (The map link already opens the exact hall pin.)
 2. Does the groom invite personally, or does his father/family issue the invitation? Current copy is personal: **يتشرف خليفة علي العجمي بدعوتكم لحضور عقد القران**.
 3. Should the Hijri date be displayed?
 4. Should music be enabled?
@@ -395,6 +399,7 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 9 | Switched every rendered number to Western Arabic numerals (0-9), with automatic conversion of Eastern digits in `config.js`; regenerated the preview image with the Latin date. |
 | 10 | Updated content to the real details: خليفة علي العجمي, Monday 28 December 2026 at 2:00 PM; regenerated `og-image.jpg` and refreshed the docs. |
 | 11 | Added four premium template variants (Aurum, Noir, Rawdah, Blush), a chooser page with previews, shared template engine/config, mobile and Lighthouse verification, and updated documentation. |
+| 12 | Confirmed the venue as **صالة الماسة، الزاوية** with the exact Google Maps place link (`mapsUrl` support added to the main site and templates); updated configs, HTML fallbacks, docs, and previews. |
 
 ---
 

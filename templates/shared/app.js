@@ -147,10 +147,13 @@
       firstEvent?.mapsQuery ||
       [firstEvent?.venue, firstEvent?.address, cfg.city].filter(Boolean).join(" ");
 
-    if (mapQuery) {
-      const mapURL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+    const mapHref =
+      firstEvent?.mapsUrl ||
+      (mapQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}` : "");
+
+    if (mapHref) {
       $$("[data-map]").forEach((link) => {
-        link.href = mapURL;
+        link.href = mapHref;
       });
     }
 
