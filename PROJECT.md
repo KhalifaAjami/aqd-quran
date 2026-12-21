@@ -18,7 +18,7 @@ The groom's name is the focus of the invitation. The site is white and gold, mob
 |---|---|
 | Event | **عقد القران** only |
 | Sender | The groom |
-| Guest experience | Open invitation → countdown → event details → map / calendar |
+| Guest experience | Open invitation → countdown → event details → map |
 | Colors | White + gold |
 | Language | Arabic RTL |
 | Stack | HTML + CSS + vanilla JavaScript |
@@ -81,7 +81,7 @@ The four templates use the same fields in **`templates/shared/config.js`**. Keep
 | `city` | `"الزاوية، ليبيا"` | City |
 | `music` | `""` | Optional MP3 path |
 | `events` | One `aqd-quran` event | Time, venue, address, map |
-| `notes` | 3 notes | Personal invite, welcome, punctuality |
+| `notes` | 1 note (`حضوركم يشرّفنا`) | Note under the event card |
 | `gallery` | `[]` | Optional images |
 
 ### Event object
@@ -187,16 +187,13 @@ The four templates live under `templates/` and share `shared/base.css`, `shared/
 - One card for عقد القران
 - Date, time, venue, address, note
 - Google Maps link
-- `.ics` download with correct summary and location
+- Calendar download (`.ics`) removed by request
 
 ### Guest personalization
 ```
 ?guest=أم خالد
 ```
 Shows «أهلاً بك يا أم خالد» in the hero. No form and no data storage.
-
-### Share
-Web Share API when available; otherwise copies the clean URL (without the guest query).
 
 ### Optional
 - Background music with a floating play/pause button
@@ -207,7 +204,6 @@ Web Share API when available; otherwise copies the clean URL (without the guest 
 - `css/fonts.css` declares the faces with `font-display: swap`; the three critical files are preloaded
 - Every rendered number uses Western Arabic numerals (`0-9`): countdown, footer year, dates, Hijri date, time, notes, gallery labels
 - Eastern Arabic-Indic digits (`٠-٩`) typed in `config.js` are converted at render time, so dates/times never render half-Eastern
-- The `.ics` file keeps Gregorian ASCII dates, as the format requires
 
 ### Link preview
 - `og:image`, `twitter:image` and static `og:title` / `og:description` in `index.html`
@@ -220,6 +216,9 @@ Web Share API when available; otherwise copies the clean URL (without the guest 
 - Comments / تبريكات wall
 - Companion counts
 - `localStorage` blessings data
+- «أضف للتقويم» button and the `.ics` generator (main site + all four templates)
+- Share / copy-invitation floating button (main site + all four template docks)
+- Two event notes: «الدعوة شخصية ومخصصة لحامليها فقط» and «نرجو الحضور في الموعد المحدد»
 
 No traces of these features remain in the HTML, JavaScript, or CSS.
 
@@ -243,9 +242,8 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | Event card | `عقد القران` / `كتب الكتاب وقراءة الفاتحة` |
 | Countdown values | `23` days, `02` hours, `28` minutes, `54` seconds at test time |
 | Map link | ✅ direct place link `maps.app.goo.gl/5jehwXruMtb8YbEq6` |
-| ICS download | `aqd-quran.ics` |
-| ICS summary | `عقد القران — خليفة علي العجمي` |
-| ICS location | `صالة الماسة، الزاوية، ليبيا` |
+| Calendar button («أضف للتقويم») | ❌ removed by request |
+| Event notes | ✅ only «حضوركم يشرّفنا» |
 | Guest link | `?guest=أم خالد` → welcome visible |
 | RSVP section present | ❌ no (correct) |
 | Comments section present | ❌ no (correct) |
@@ -271,8 +269,8 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | Intro opens, hides, unlocks scroll | ✅ all four |
 | Guest welcome via `?guest=` | ✅ visible, no overflow |
 | Map link | ✅ direct place link, all four templates |
-| Calendar button | ✅ toast «تم تجهيز ملف التقويم» |
-| Share fallback | ✅ toast / native share path |
+| Calendar button («أضف للتقويم») | ❌ removed from all four templates |
+| Share / copy button | ❌ removed by request (no share button in main site or templates) |
 | Horizontal overflow at 390 px and 320 px | ✅ none in all four |
 | External requests | ✅ none — fonts, images, scripts all local |
 | Chooser links and previews | ✅ four cards, all images load |
@@ -323,7 +321,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Date | الاثنين 28 ديسمبر 2026 |
 | Time | بعد صلاة الظهر |
 | Venue | صالة الماسة |
-| Address | الزاوية، ليبيا |
+| Address | الزاوية - عوزه |
 | Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
 | City | الزاوية، ليبيا |
 | Hijri date | empty |
@@ -378,7 +376,7 @@ If the page is edited later, these IDs are used by `app.js`:
 **Event:** `eventsGrid`, `notes`  
 **Gallery:** `gallerySection`, `galleryGrid`, `lightbox`, `lightboxImg`, `lightboxClose`  
 **Footer:** `footerMonogram`, `footerNames`, `footerDate`, `year`  
-**Global:** `progress`, `shareBtn`, `musicBtn`, `audio`, `toast`
+**Global:** `progress`, `musicBtn`, `audio`, `toast`
 
 Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `attend*`, `blessing*`.
 
@@ -400,10 +398,13 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 10 | Updated content to the real details: خليفة علي العجمي, Monday 28 December 2026 at 2:00 PM; regenerated `og-image.jpg` and refreshed the docs. |
 | 11 | Added four premium template variants (Aurum, Noir, Rawdah, Blush), a chooser page with previews, shared template engine/config, mobile and Lighthouse verification, and updated documentation. |
 | 12 | Confirmed the venue as **صالة الماسة، الزاوية** with the exact Google Maps place link (`mapsUrl` support added to the main site and templates); updated configs, HTML fallbacks, docs, and previews. |
-| 13 | Removed the fixed time; `timeText` now reads **بعد صلاة الظهر** across the main site and all four templates. `dateISO` (14:00) is kept only as the countdown/calendar target. |
+| 13 | Removed the fixed time; `timeText` now reads **بعد صلاة الظهر** across the main site and all four templates. `dateISO` (14:00) is kept only as the countdown target. |
+| 14 | Removed «أضف للتقويم» buttons and the `.ics` generator from the main site and all four templates; kept only the note «حضوركم يشرّفنا»; changed the address to **الزاوية - عوزه**; fixed the Aurum ticker to `ZAWIYA`; regenerated previews. |
+
+| 15 | Removed the share / copy-invitation floating button from the main site and all four templates, along with its share/toast logic and CSS; regenerated previews and updated docs. |
 
 ---
 
 ## 13. One-line summary
 
-A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, calendar file, guest personalization, share, self-hosted Arabic fonts, Western numerals (0-9), a WhatsApp preview image, and **four additional premium templates** (Aurum, Noir, Rawdah, Blush) with a chooser page — and **no RSVP or comments**.
+A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, guest personalization, self-hosted Arabic fonts, Western numerals (0-9), a WhatsApp preview image, and **four additional premium templates** (Aurum, Noir, Rawdah, Blush) with a chooser page — and **no RSVP or comments**.

@@ -229,18 +229,10 @@
           ${event.note ? `<p class="event-card__note">${display(event.note)}</p>` : ""}
           <div class="event-card__actions">
             <a class="btn" href="${mapURL(event)}" target="_blank" rel="noopener">${icon("pin")} الموقع</a>
-            <button class="btn" type="button" data-ics="${escapeHTML(event.id || index)}">${icon("calendar")} أضف للتقويم</button>
           </div>
         </article>
       `;
     }).join("");
-
-    grid.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-ics]");
-      if (!button) return;
-      const selected = events.find((item, index) => (item.id || String(index)) === button.dataset.ics);
-      if (selected) downloadICS(selected);
-    });
   }
 
   function renderNotes() {
@@ -253,67 +245,6 @@
     }
 
     list.innerHTML = cfg.notes.map((note) => `<li>${escapeHTML(latinDigits(note))}</li>`).join("");
-  }
-
-  /* ---------- ملف التقويم ---------- */
-
-  function pad(number) {
-    return String(number).padStart(2, "0");
-  }
-
-  function icsDate(date) {
-    return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
-  }
-
-  function escapeICS(value = "") {
-    return String(value)
-      .replace(/\\/g, "\\\\")
-      .replace(/;/g, "\\;")
-      .replace(/,/g, "\\,")
-      .replace(/\r?\n/g, "\\n");
-  }
-
-  function downloadICS(event) {
-    const start = new Date(event.dateISO);
-    if (Number.isNaN(start.getTime())) {
-      toast("تاريخ المناسبة غير صالح");
-      return;
-    }
-
-    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const name = fullName();
-
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Aqd Quran Invitation//AR",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `UID:${event.id || "aqd-quran"}-${start.getTime()}@aqd-quran-invitation`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART:${icsDate(start)}`,
-      `DTEND:${icsDate(end)}`,
-      `SUMMARY:${escapeICS(`${event.title || occasion()} — ${name}`)}`,
-      `LOCATION:${escapeICS([event.venue, event.address].filter(Boolean).join("، "))}`,
-      `DESCRIPTION:${escapeICS([event.subtitle, event.note].filter(Boolean).join(" — "))}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ];
-
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = `${event.id || "aqd-quran"}.ics`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast("تم تجهيز ملف التقويم");
   }
 
   /* ---------- المعرض ---------- */
@@ -383,7 +314,7 @@
     const button = $("#openBtn");
     if (!intro || !button) return;
 
-    const background = $$("main, #shareBtn, #musicBtn");
+    const background = $$("main, #musicBtn");
 
     window.scrollTo(0, 0);
     document.body.classList.add("intro-active");
@@ -467,57 +398,6 @@
       }
     }).catch(() => {
       /* بعض المتصفحات تمنع التشغيل التلقائي — يبقى الزر متاحاً */
-    });
-  }
-
-  /* ---------- المشاركة ---------- */
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      /* جرّب الطريقة القديمة */
-    }
-
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const copied = document.execCommand("copy");
-      area.remove();
-      return copied;
-    } catch {
-      return false;
-    }
-  }
-
-  function initShare() {
-    const button = $("#shareBtn");
-    if (!button) return;
-
-    button.addEventListener("click", async () => {
-      const data = {
-        title: `${occasion()} — ${fullName()}`,
-        text: "دعوتكم لمشاركتنا عقد القران 🤍",
-        url: window.location.href.split("?")[0]
-      };
-
-      if (navigator.share) {
-        try {
-          await navigator.share(data);
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
-
-      const copied = await copyText(data.url);
-      toast(copied ? "تم نسخ رابط الدعوة" : "انسخ الرابط من شريط العنوان");
     });
   }
 
@@ -611,7 +491,6 @@
     initCountdown();
     initIntro();
     initMusic();
-    initShare();
     initProgress();
     initLightbox();
     initParticles();

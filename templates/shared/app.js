@@ -280,94 +280,6 @@
     }
   }
 
-  /* ---------- ملف التقويم ---------- */
-
-  const pad = (number) => String(number).padStart(2, "0");
-
-  const icsDate = (date) =>
-    `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
-
-  const escapeICS = (value = "") =>
-    String(value)
-      .replace(/\\/g, "\\\\")
-      .replace(/;/g, "\\;")
-      .replace(/,/g, "\\,")
-      .replace(/\r?\n/g, "\\n");
-
-  function downloadICS(event) {
-    if (!event) {
-      toast("لا توجد مناسبة مضافة");
-      return;
-    }
-
-    const start = new Date(event.dateISO);
-    if (Number.isNaN(start.getTime())) {
-      toast("تاريخ المناسبة غير صالح");
-      return;
-    }
-
-    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const name = fullName();
-
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Aqd Quran Invitation//AR",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `UID:${event.id || "aqd-quran"}-${start.getTime()}@aqd-quran-invitation`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART:${icsDate(start)}`,
-      `DTEND:${icsDate(end)}`,
-      `SUMMARY:${escapeICS(latinDigits(`${event.title || occasion()} — ${name}`))}`,
-      `LOCATION:${escapeICS(latinDigits([event.venue, event.address].filter(Boolean).join("، ")))}`,
-      `DESCRIPTION:${escapeICS(latinDigits([event.subtitle, event.note].filter(Boolean).join(" — ")))}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ];
-
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = `${event.id || "aqd-quran"}.ics`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast("تم تجهيز ملف التقويم");
-  }
-
-  /* ---------- المشاركة ---------- */
-
-  async function shareInvite() {
-    const data = {
-      title: `${fullName()} — ${occasion()}`,
-      text: latinDigits(cfg.occasionLine || ""),
-      url: window.location.href
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch (error) {
-        if (error && error.name === "AbortError") return;
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      toast("تم نسخ رابط الدعوة");
-    } catch {
-      toast("انسخ الرابط من شريط العنوان");
-    }
-  }
-
   /* ---------- شاشة الافتتاح ---------- */
 
   function initIntro() {
@@ -504,24 +416,11 @@
     update();
   }
 
-  /* ---------- الأزرار ---------- */
-
-  function initActions() {
-    $$("[data-action='share']").forEach((button) => {
-      button.addEventListener("click", shareInvite);
-    });
-
-    $$("[data-action='calendar']").forEach((button) => {
-      button.addEventListener("click", () => downloadICS(firstEvent));
-    });
-  }
-
   /* ---------- التشغيل ---------- */
 
   bindContent();
   initCountdown();
   initGallery();
-  initActions();
   initMusic();
   initIntro();
   initReveal();

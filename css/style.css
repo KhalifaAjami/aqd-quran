@@ -965,7 +965,6 @@ button {
    الأزرار العائمة
    ============================================================ */
 
-.share,
 .music {
   position: fixed;
   bottom: 18px;
@@ -985,21 +984,15 @@ button {
   transition: transform 0.2s, background 0.2s;
 }
 
-.share {
-  left: 18px;
-}
-
 .music {
   right: 18px;
 }
 
-.share:hover,
 .music:hover {
   transform: translateY(-2px);
   background: var(--white);
 }
 
-.share svg,
 .music svg {
   width: 20px;
   height: 20px;
@@ -1145,18 +1138,10 @@ button {
     height: 98px;
   }
 
-  .share,
   .music {
     width: 44px;
     height: 44px;
     bottom: 14px;
-  }
-
-  .share {
-    left: 14px;
-  }
-
-  .music {
     right: 14px;
   }
 }
@@ -1194,7 +1179,6 @@ button {
 
 @media print {
   .intro,
-  .share,
   .music,
   .progress,
   .toast,
