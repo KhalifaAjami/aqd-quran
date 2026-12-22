@@ -1,6 +1,6 @@
 # PROJECT — دعوة عقد القران
 
-**Last updated:** 2026-12-21  
+**Last updated:** 2026-12-22  
 **Status:** ✅ Build complete and tested — single white/gold invitation (alternate templates removed by request).  
 **Type:** Personal Arabic (RTL) invitation website for **عقد القران** — not a party, not a wedding reception, and not a fateha celebration.
 
@@ -45,7 +45,7 @@ E:\New folder\wedding-invitation\
 │   └── app.js            ✅ rendering + interactions, tested
 ├── assets\
 │   ├── fonts\            ✅ Amiri, Aref Ruqaa, Tajawal (Arabic subsets)
-│   ├── music.mp3         ✅ original calm 64 s loop (1.0 MB)
+│   ├── music.mp3         ✅ original Libyan-style 80 s loop (1.3 MB)
 │   ├── og-image.jpg      ✅ 1200×630 link preview
 │   └── README.txt        ✅ optional music / images notes
 ├── README.md             ✅ usage and deployment guide
@@ -72,7 +72,7 @@ The four alternate templates and the chooser (`templates/`) were removed by requ
 | `dateText` | `"الاثنين 28 ديسمبر 2026"` | Display date |
 | `hijriText` | `""` | Optional Hijri date |
 | `city` | `"الزاوية - عوزه"` | City |
-| `music` | `"assets/music.mp3"` | Original calm 64 s loop (set `""` to disable) |
+| `music` | `"assets/music.mp3"` | Original Libyan-style 80 s loop (set `""` to disable) |
 | `events` | One `aqd-quran` event | Time, venue, address, map |
 | `notes` | 1 note (`حضوركم يشرّفنا`) | Note under the event card |
 | `gallery` | `[]` | Optional images |
@@ -174,7 +174,10 @@ The four alternate templates and the chooser (`templates/`) were removed by requ
 Shows «أهلاً وسهلاً بـأم خالد» in the hero. No form and no data storage.
 
 ### Music and gallery
-- Background music: original calm instrumental loop (`assets/music.mp3`, 64 s, 1.0 MB, 128 kbps stereo), self-hosted with no copyright attribution required
+- Background music: original Libyan-style instrumental loop (`assets/music.mp3`, 80 s, 1.3 MB, 128 kbps stereo), self-hosted with no copyright attribution required
+  - Maqam Bayati on D (with half-flat second degree), 72 BPM, 24 bars, A–B–A′ form with a quiet intro and a picking-up final bar that loops into the start
+  - Ensemble: oud (rhythmic riff + fills), qanun (runs and octave doubling), ney (lead melody with grace notes and vibrato), bass, soft drone, daf (frame drum), darbuka (fills on phrase endings), light handclaps and shaker in the second half
+  - Mixed with circular convolution reverb so the reverb tails wrap around the loop point seamlessly; warm balance with a gentle 2.6 dB high shelf
 - Starts only when the guest presses the seal; fades in over 1.8 s to 36% volume; loops seamlessly
 - Floating play/pause button; the guest's mute choice is remembered in `localStorage`
 - Photo gallery with a lightbox (optional, empty by default)
@@ -238,7 +241,7 @@ Tested in headless Microsoft Edge with the real page and scripts.
 | `og:image` | ✅ `assets/og-image.jpg`, 56 KB, 1200×630 |
 | Print before scrolling | ✅ `.reveal` forced visible, scroll lock released |
 | Intro keyboard focus | ✅ lands on `#openBtn`; `main` and floating buttons inert |
-| Music playback | ✅ `assets/music.mp3` 64.0 s, loop, fades in to 0.36 after opening, no errors |
+| Music playback | ✅ `assets/music.mp3` 80.0 s, loop, fades in to 0.36 after opening, no errors |
 | Music mute memory | ✅ pause button shows «تشغيل الموسيقى»; muted state persists and skips autoplay |
 | Lighthouse a11y / best-practices / SEO | ✅ 100 / 100 / 100 |
 
@@ -270,7 +273,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 14. **Accessible intro** — initial focus on the seal, `inert` on the page behind it, and print rules that reveal content captured before scrolling.
 15. **One design only** — the four alternate templates (Aurum, Noir, Rawdah, Blush) and the chooser page were removed by request; the white/gold main invitation is the single public design.
 16. **Accessibility audited after the intro opens** — `inert` hides the page from the accessibility tree while the intro is up, so Lighthouse was re-run after opening it; low-contrast gold text was darkened until the audit scored 100.
-17. **Soft, optional music** — an original, self-generated calm loop (oud/flute-like plucks, warm pad, D-minor progression) avoids copyright issues and external requests; it only starts after the seal is pressed, fades in gently at 36% volume, and respects a remembered mute choice.
+17. **Soft, optional music** — an original, self-generated calm loop avoids copyright issues and external requests; it only starts after the seal is pressed, fades in gently at 36% volume, and respects a remembered mute choice. The track was later replaced with a Libyan-style arrangement (maqam Bayati, oud, qanun, ney, daf, darbuka, handclaps) to match the local character of the occasion.
 
 ---
 
@@ -287,7 +290,7 @@ The full page was reviewed for hierarchy, spacing, RTL layout, countdown order, 
 | Map link | https://maps.app.goo.gl/5jehwXruMtb8YbEq6 |
 | City | الزاوية - عوزه |
 | Hijri date | empty |
-| Music | `assets/music.mp3` (64 s calm loop, 1.0 MB) |
+| Music | `assets/music.mp3` (80 s Libyan-style loop, 1.3 MB) |
 | Photos | empty |
 
 ---
@@ -369,9 +372,10 @@ Removed IDs that must not be reintroduced unless the features return: `rsvp*`, `
 | 19 | Removed the four alternate templates, previews and chooser page (`templates/`) by request; kept the white/gold main invitation as the only design and cleaned the docs. |
 | 20 | Added an original calm 64 s instrumental loop (`assets/music.mp3`, 128 kbps stereo, 1.0 MB) with gentle fade-in at 36% volume, play/pause button state (`aria-pressed`), and remembered mute preference; updated docs. |
 | 21 | Deployed to GitHub Pages at **https://khalifaajami.github.io/aqd-quran/** (repo `KhalifaAjami/aqd-quran`, branch `main`, `.nojekyll`); made `og:image`/`twitter:image` absolute and added `og:url`; updated docs. |
+| 22 | Replaced the background loop with an original Libyan-style piece (`assets/music.mp3`, 80 s, 1.3 MB, 128 kbps stereo): maqam Bayati on D at 72 BPM, oud, qanun, ney, bass, drone, daf, darbuka, handclaps and shaker, circular reverb for a seamless loop. Same file path and player behaviour; docs updated. |
 
 ---
 
 ## 13. One-line summary
 
-A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, guest personalization, self-hosted Arabic fonts, Western numerals (0-9), a WhatsApp preview image, and **no RSVP or comments**.
+A finished, tested, white-and-gold Arabic RTL invitation for the groom's **عقد القران** — with a seal-opening intro, countdown, event details, map, guest personalization, self-hosted Arabic fonts, Western numerals (0-9), a WhatsApp preview image, an original Libyan-style music loop, and **no RSVP or comments**.
